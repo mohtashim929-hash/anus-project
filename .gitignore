@@ -1,0 +1,16 @@
+# Build output
+target/
+out/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+nbproject/
+nbactions.xml
+
+# Local runtime data (created automatically on first run)
+data/
+receipts/
+
+*.log

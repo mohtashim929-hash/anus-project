@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.meezaab</groupId>
+    <artifactId>meezaab-shopping-mart</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>MEEZAAB Shopping Mart Management System</name>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <junit.version>5.10.3</junit.version>
+        <extra.lint>-Xlint:-serial</extra.lint>
+    </properties>
+
+    <profiles>
+        <!-- JDK 21 added the "this-escape" lint. It flags the normal Swing habit of configuring a
+             component inside its constructor. Older JDKs do not know the option, hence the profile. -->
+        <profile>
+            <id>jdk21-lint</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <properties>
+                <extra.lint>-Xlint:-this-escape</extra.lint>
+            </properties>
+        </profile>
+    </profiles>
+
+    <dependencies>
+        <!-- Test scope only: the application itself uses nothing but the Java standard library. -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <showWarnings>true</showWarnings>
+                    <compilerArgs>
+                        <!-- All warnings on. "serial" is off because Swing components are never serialized here. -->
+                        <arg>-Xlint:all,-serial</arg>
+                        <arg>${extra.lint}</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.meezaab.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
